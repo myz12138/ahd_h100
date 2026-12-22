@@ -1,0 +1,17 @@
+.venv/
+.gpu-env/
+models/
+runs/
+results/
+.env*
+*.log
+*.key
+*.pem
+__pycache__/
+*.py[co]
+.ruff_cache/
+.pytest_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth

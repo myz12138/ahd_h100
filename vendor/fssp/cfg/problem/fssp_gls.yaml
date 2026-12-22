@@ -1,0 +1,10 @@
+{
+  "problem_name": "fssp_gls",
+  "problem_type": "gls",
+  "obj_type": "min",
+  "problem_size": 20,
+  "func_name": "get_matrix_and_jobs",
+  "description": "Solving the permutation flow shop scheduling problem (FSSP) using guided local search to minimize makespan.",
+  "pro": "Permutation Flow Shop Scheduling Problem (FSSP)",
+  "alg": "Guided Local Search"
+}

@@ -1,0 +1,242 @@
+﻿任务,分组,实例,节点或客户或物品或工件数,机器或约束数,公开最优目标值,方向,基准库,来源,样本分层
+BPP,120,u120_00,120,,48,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_02,120,,46,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_04,120,,50,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_06,120,,48,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_08,120,,50,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_11,120,,49,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_13,120,,49,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_17,120,,52,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_18,120,,49,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_19,120,,49,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,120,u120_03,120,,49,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,新增2
+BPP,120,u120_12,120,,48,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,新增2
+BPP,120,u120_14,120,,50,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,本轮补充
+BPP,250,u250_01,250,,100,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_03,250,,100,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_05,250,,101,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_10,250,,105,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_11,250,,101,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_12,250,,105,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_13,250,,103,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_16,250,,97,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_18,250,,100,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_19,250,,102,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,250,u250_07,250,,103,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,新增2
+BPP,250,u250_17,250,,100,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,新增2
+BPP,250,u250_06,250,,102,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,本轮补充
+BPP,500,u500_01,500,,201,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_02,500,,202,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_05,500,,206,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_06,500,,207,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_10,500,,200,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_12,500,,199,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_13,500,,196,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_14,500,,204,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_16,500,,202,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_17,500,,198,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,原始10
+BPP,500,u500_07,500,,204,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,新增2
+BPP,500,u500_08,500,,196,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,新增2
+BPP,500,u500_18,500,,202,min,Falkenauer U,https://github.com/mdelorme2/BPPLIB,本轮补充
+CVRP,100-180,X-n101-k25,100,,27591,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n110-k13,109,,14971,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n120-k6,119,,13332,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n125-k30,124,,55539,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n134-k13,133,,10916,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n143-k7,142,,15700,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n153-k22,152,,21220,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n162-k11,161,,14138,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n172-k51,171,,45607,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n181-k23,180,,25569,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,100-180,X-n129-k18,128,,28940,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,新增2
+CVRP,100-180,X-n167-k10,166,,20557,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,新增2
+CVRP,100-180,X-n115-k10,114,,12747,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,本轮补充
+CVRP,181-270,X-n186-k15,185,,24145,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n190-k8,189,,16980,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n200-k36,199,,58578,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n214-k11,213,,10856,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n219-k73,218,,117595,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n228-k23,227,,25742,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n242-k48,241,,82751,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n247-k50,246,,37274,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n256-k16,255,,18839,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n270-k35,269,,35291,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,181-270,X-n233-k16,232,,19230,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,新增2
+CVRP,181-270,X-n251-k28,250,,38684,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,新增2
+CVRP,181-270,X-n209-k16,208,,30656,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,本轮补充
+CVRP,271-500,X-n275-k28,274,,21245,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n284-k15,283,,20215,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n294-k50,293,,47161,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n313-k71,312,,94043,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n322-k28,321,,29834,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n351-k40,350,,25896,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n359-k29,358,,51505,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n376-k94,375,,147713,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n393-k38,392,,38260,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n469-k138,468,,221824,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,原始10
+CVRP,271-500,X-n317-k53,316,,78355,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,新增2
+CVRP,271-500,X-n367-k17,366,,22814,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,新增2
+CVRP,271-500,X-n384-k52,383,,65928,min,CVRPLIB X (free fleet),https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances,本轮补充
+FSSP,20,ta001,20,5,1278,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta005,20,5,1235,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta007,20,5,1234,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta008,20,5,1206,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta009,20,5,1230,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta011,20,10,1582,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta013,20,10,1496,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta016,20,10,1397,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta017,20,10,1484,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta020,20,10,1591,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,20,ta010,20,5,1108,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,新增2
+FSSP,20,ta018,20,10,1538,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,新增2
+FSSP,20,ta003,20,5,1081,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,本轮补充
+FSSP,20,ta015,20,10,1419,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,本轮补充
+FSSP,50,ta031,50,5,2724,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta032,50,5,2834,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta033,50,5,2621,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta038,50,5,2683,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta040,50,5,2782,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta045,50,10,2976,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta047,50,10,3093,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta048,50,10,3037,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta049,50,10,2897,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta050,50,10,3065,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,50,ta034,50,5,2751,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,新增2
+FSSP,50,ta041,50,10,2991,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,新增2
+FSSP,50,ta036,50,5,2829,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,本轮补充
+FSSP,50,ta044,50,10,3063,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,本轮补充
+FSSP,100,ta064,100,5,5014,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta065,100,5,5250,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta066,100,5,5135,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta067,100,5,5246,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta069,100,5,5448,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta072,100,10,5349,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta075,100,10,5467,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta077,100,10,5595,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta079,100,10,5871,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta080,100,10,5845,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,原始10
+FSSP,100,ta070,100,5,5322,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,新增2
+FSSP,100,ta078,100,10,5617,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,新增2
+FSSP,100,ta063,100,5,5175,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,本轮补充
+FSSP,100,ta071,100,10,5770,min,Taillard PFSP,https://doi.org/10.5281/zenodo.4542886,本轮补充
+JSSP,10,la01,10,5,666,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,la03,10,5,597,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,abz6,10,10,943,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,ft10,10,10,930,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,la16,10,10,945,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,la20,10,10,902,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,orb02,10,10,888,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,orb05,10,10,887,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,orb07,10,10,397,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,orb10,10,10,944,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,10,la05,10,5,593,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,新增2
+JSSP,10,orb01,10,10,1059,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,新增2
+JSSP,10,la19,10,10,842,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,本轮补充
+JSSP,15,la23,15,10,1032,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,la24,15,10,935,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,la25,15,10,977,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,la38,15,15,1196,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,la39,15,15,1233,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,ta01,15,15,1231,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,ta02,15,15,1244,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,ta06,15,15,1238,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,ta07,15,15,1227,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,ta10,15,15,1241,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,15,la37,15,15,1397,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,新增2
+JSSP,15,ta03,15,15,1218,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,新增2
+JSSP,15,ta08,15,15,1217,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,本轮补充
+JSSP,50,ta52,50,15,2756,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta53,50,15,2717,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta56,50,15,2781,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta57,50,15,2943,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta60,50,15,2723,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta61,50,20,2868,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta64,50,20,2702,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta65,50,20,2725,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta67,50,20,2825,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta69,50,20,3071,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,原始10
+JSSP,50,ta55,50,15,2679,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,新增2
+JSSP,50,ta68,50,20,2784,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,新增2
+JSSP,50,ta54,50,15,2839,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,本轮补充
+JSSP,50,ta62,50,20,2869,min,JSPLIB (optimum),https://github.com/tamy0612/JSPLIB/blob/master/instances.json,本轮补充
+MKP,20-30,PB5,20,10,2139,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,PB1,27,4,3090,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,WEING3,28,2,95677,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,WEING5,28,2,98796,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,WEING6,28,2,130623,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,HP1,28,4,3418,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,PB4,29,2,95168,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,WEISH02,30,5,4536,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,WEISH03,30,5,4115,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,WEISH05,30,5,4514,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,20-30,WEING2,28,2,130883,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,新增2
+MKP,20-30,WEISH04,30,5,4561,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,新增2
+MKP,20-30,WEING4,28,2,119337,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,本轮补充
+MKP,31-60,PB2,34,4,3186,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,HP2,35,4,3186,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,PB7,37,30,1035,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,WEISH06,40,5,5557,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,WEISH09,40,5,5246,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,PB6,40,30,776,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,WEISH11,50,5,5643,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,WEISH12,50,5,6339,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,WEISH16,60,5,7289,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,SENTO1,60,30,7772,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,31-60,WEISH10,50,5,6339,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,新增2
+MKP,31-60,WEISH17,60,5,8633,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,新增2
+MKP,31-60,WEISH07,40,5,5567,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,本轮补充
+MKP,70-105,WEISH18,70,5,9580,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH19,70,5,7698,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH21,70,5,9074,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH22,80,5,8947,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH23,80,5,8344,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH24,80,5,10220,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH26,90,5,9584,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH28,90,5,9492,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH30,90,5,11191,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEING8,105,2,624319,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,原始10
+MKP,70-105,WEISH27,90,5,9819,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,新增2
+MKP,70-105,WEING7,105,2,1095445,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,新增2
+MKP,70-105,WEISH20,70,5,9450,max,OR-Library mknap2 known optimum,https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/mknap2.txt,本轮补充
+VRPTW,C,C101,100,,827.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C104,100,,822.9,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C106,100,,827.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C108,100,,827.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C109,100,,827.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C201,100,,589.1,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C202,100,,589.1,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C204,100,,588.1,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C206,100,,586,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C208,100,,585.8,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,C,C103,100,,826.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,新增2
+VRPTW,C,C205,100,,586.4,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,新增2
+VRPTW,C,C107,100,,827.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,本轮补充
+VRPTW,C,C207,100,,585.8,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,本轮补充
+VRPTW,R,R101,100,,1637.7,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R107,100,,1064.6,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R108,100,,932.1,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R109,100,,1146.9,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R111,100,,1048.7,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R201,100,,1143.2,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R202,100,,1029.6,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R206,100,,875.9,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R207,100,,794,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R208,100,,701,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,R,R106,100,,1234.6,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,新增2
+VRPTW,R,R210,100,,900.5,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,新增2
+VRPTW,R,R112,100,,948.6,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,本轮补充
+VRPTW,R,R211,100,,746.7,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,本轮补充
+VRPTW,RC,RC101,100,,1619.8,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC104,100,,1132.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC106,100,,1372.7,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC107,100,,1207.8,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC108,100,,1114.2,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC201,100,,1261.8,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC204,100,,783.5,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC206,100,,1051.1,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC207,100,,962.9,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC208,100,,776.1,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,原始10
+VRPTW,RC,RC102,100,,1457.4,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,新增2
+VRPTW,RC,RC202,100,,1092.3,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,新增2
+VRPTW,RC,RC103,100,,1258,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,本轮补充
+VRPTW,RC,RC205,100,,1154,min,"Solomon 100 (truncated to 0.1, distance)",https://galgos.inf.puc-rio.br/cvrplib/index.php/en/vrptw/instances,本轮补充

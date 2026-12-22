@@ -1,0 +1,8 @@
+{
+  "bpp_offline_aco": {"timeout":120, "params":{"ants":20,"iterations":50}},
+  "cvrp_aco": {"timeout":900, "params":{"ants":20,"iterations":50}},
+  "mkp_aco": {"timeout":120, "params":{"ants":20,"iterations":50}},
+  "fssp_gls": {"timeout":120, "params":{"iterations":1000,"seconds":60.0}},
+  "jssp_gls": {"timeout":120, "params":{"iterations":1000,"seconds":60.0}},
+  "vrptw_lns": {"timeout":120, "params":{"round_limit":1000,"seconds":60.0}}
+}

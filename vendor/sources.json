@@ -1,0 +1,19 @@
+{
+  "reevo": [
+    "https://github.com/ai4co/reevo.git",
+    "6dce18257da5e11db2d138e417a2fffc5c72d05f"
+  ],
+  "hercules": [
+    "https://github.com/wuuu110/Hercules.git",
+    "bc532df7325373c564e1926916c8be6bbb645216"
+  ],
+  "eoh": [
+    "https://github.com/FeiLiu36/EoH.git",
+    "4b2338fc2317c743cec50c5c7a2e4684707af973"
+  ],
+  "RefineEvo-main": [
+    "https://github.com/samwu-learn/RefineEvo",
+    "main archive SHA256 2d6f2afff99273cf02a2749fe07a1ed1e83f6e786345494d89b07d930d656701",
+    "no LICENSE file found in source snapshot"
+  ]
+}

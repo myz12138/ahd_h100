@@ -1,0 +1,8 @@
+## TASK: Evolve Algorithm Using Existing Solutions
+
+You are tasked is to {op_desc}.
+
+### PARENT ALGORITHMS ({n_parents} total)
+Below are the existing algorithms that serve as the foundation for your new design:
+
+{prompt_indiv}

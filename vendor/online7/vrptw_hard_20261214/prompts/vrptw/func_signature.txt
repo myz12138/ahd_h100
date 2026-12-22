@@ -1,0 +1,2 @@
+def _destroy(routes, inst, destroy_num):
+def _repair(routes, removed, inst):

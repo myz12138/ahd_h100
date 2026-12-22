@@ -1,0 +1,50 @@
+{
+  "Qwen3-14B": {
+    "repo": "Qwen/Qwen3-14B",
+    "type": "qwen3",
+    "layers": 40,
+    "hidden": 5120,
+    "gpus": 1,
+    "min_free_mib": 38000
+  },
+  "Qwen3.5-9B": {
+    "repo": "Qwen/Qwen3.5-9B",
+    "type": "qwen3_5",
+    "layers": 32,
+    "hidden": 4096,
+    "gpus": 1,
+    "min_free_mib": 28000
+  },
+  "Qwen3.5-4B": {
+    "repo": "Qwen/Qwen3.5-4B",
+    "type": "qwen3_5",
+    "layers": 32,
+    "hidden": 2560,
+    "gpus": 1,
+    "min_free_mib": 17000
+  },
+  "Qwen3.5-2B": {
+    "repo": "Qwen/Qwen3.5-2B",
+    "type": "qwen3_5",
+    "layers": 24,
+    "hidden": 2048,
+    "gpus": 1,
+    "min_free_mib": 11000
+  },
+  "Llama3.2-3B": {
+    "repo": "meta-llama/Llama-3.2-3B-Instruct",
+    "type": "llama",
+    "layers": 28,
+    "hidden": 3072,
+    "gpus": 1,
+    "min_free_mib": 12000
+  },
+  "Llama3.2-1B": {
+    "repo": "meta-llama/Llama-3.2-1B-Instruct",
+    "type": "llama",
+    "layers": 16,
+    "hidden": 2048,
+    "gpus": 1,
+    "min_free_mib": 8000
+  }
+}

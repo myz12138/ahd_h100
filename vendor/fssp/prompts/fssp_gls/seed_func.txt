@@ -1,0 +1,26 @@
+import numpy as np
+
+def get_matrix_and_jobs_v1(current_sequence, time_matrix, m, n):
+    # Calculate current makespan
+    makespan = np.max(np.cumsum(time_matrix[current_sequence], axis=1))
+    
+    # Calculate job impact on makespan
+    job_impact = np.zeros(n)
+    for i in range(n):
+        temp_sequence = np.copy(current_sequence)
+        temp_sequence[i] = current_sequence[0]
+        temp_sequence[0] = current_sequence[i]
+        temp_makespan = np.max(np.cumsum(time_matrix[temp_sequence], axis=1))
+        job_impact[i] = abs(temp_makespan - makespan)
+    
+    # Select top k jobs to perturb (k is a fixed number, say 3)
+    k = min(3, n)
+    perturb_jobs = np.argsort(job_impact)[-k:]
+    
+    # Perturb the selected jobs by adding small random values to their execution times
+    perturb_amount = 0.1 * np.max(time_matrix)
+    new_matrix = np.copy(time_matrix)
+    for job in perturb_jobs:
+        new_matrix[job, np.random.choice(m)] += np.random.uniform(0, perturb_amount)
+    
+    return new_matrix, perturb_jobs

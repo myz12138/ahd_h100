@@ -1,0 +1,16 @@
+{
+  "study":"h100_v1",
+  "models":["Qwen3.5-9B", "Qwen3.5-4B", "Qwen3.5-2B", "Qwen3-14B", "Llama3.2-3B", "Llama3.2-1B"],
+  "methods":["reevo","hercules","eoh","refineevo"],
+  "groups":{
+    "bpp_offline_aco":["120","250","500"],
+    "fssp_gls":["20","50","100"],
+    "cvrp_aco":["100-180","181-270","271-500"],
+    "vrptw_lns":["C","R","RC"],
+    "jssp_gls":["10","15","50"],
+    "mkp_aco":["20-30","31-60","70-105"]
+  },
+  "seeds":[2024],
+  "inference":{"max_tokens":2048,"prefill_chunk":256,"dtype":"bfloat16","attention":"eager","thinking":false},
+  "parallel":{"pairs_per_replica":2,"max_cores_per_pair":6,"min_host_gib":16,"poll_seconds":20}
+}

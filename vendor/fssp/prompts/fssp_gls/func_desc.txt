@@ -1,0 +1,3 @@
+I have n jobs and m machines. Help me create a novel algorithm to update the execution time matrix and select the top jobs to perturb to avoid being trapped in the local optimum scheduling with the final goal of finding a scheduling with minimized makespan.
+The variable 'current_sequence' represents the current sequence of jobs. The variables 'm' and 'n' denote the number of machines and number of jobs, respectively. The variable 'time_matrix' is a matrix of size n*m that contains the execution time of each job on each machine. The output 'new_matrix' is the updated time matrix, and 'perturb_jobs' includes the top jobs to be perturbed.
+The matrix and job list are Numpy arrays.

@@ -1,0 +1,1 @@
+{"problem_name":"jssp_gls","problem_type":"gls","obj_type":"min","problem_size":0,"func_name":"get_matrix_and_operations","description":"classical job shop scheduling (JSSP), minimizing makespan. Each job follows its own fixed machine route in operation order. Evolve only the time perturbation and operation choice in a fixed guided local search."}
