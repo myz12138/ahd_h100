@@ -22,7 +22,7 @@ from ahd.plan import assets, build, key, preflight, safe
 from ahd.reporting.export import atomic, export
 
 
-def smoke(service, embed):
+def smoke(service, embed, strength):
     info, ask = service
     fields = ["parent_code", "task", "evolution", "interface", "reflection"]
     text = ""
@@ -37,7 +37,7 @@ def smoke(service, embed):
                 messages=[dict(role="user", content=text)],
                 max_tokens=2,
                 temperature=1.0,
-                policy=dict(branches=5, strength=4.0),
+                policy=dict(branches=5, strength=strength),
                 seed=2024,
                 spans=spans,
                 focus_seed=1,
@@ -169,6 +169,7 @@ def launch(args, study, jobs, infer, par):
                                         x["method"] == "refineevo" and x["model"] == size
                                         for x in jobs
                                     ),
+                                    c["policy"]["strength"],
                                 )
                             else:
                                 one(c, (service[0], guarded), cpus)

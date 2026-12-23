@@ -8,7 +8,8 @@ usage() {
 单组    ./batches/Qwen3.5-4B/reevo.sh [plan|fetch|check|smoke|run|export] [--gpus 0] [--tag r2] [--wait]
 顺序    ./batches/sequence.sh Qwen3.5-4B/reevo,Qwen3.5-4B/hercules,Qwen3.5-9B/eoh --gpus 0
 同卡共享  ./batches/sequence.sh Qwen3.5-9B/reevo,Qwen3.5-4B/reevo,Qwen3.5-2B/reevo --gpus 0 --share-gpu [--max-models-per-gpu 2] [--pairs-per-replica 2]
-每批按 configs/study.json 执行 6 个任务、18 个独立组，每组固定 13 或 14 例，原生与增强共用。
+范围    --tasks fssp_gls,jssp_gls 或 --tasks fssp_gls --groups 20,50（导出时不带范围）
+每批默认按 configs/study.json 执行 6 个任务、18 个独立组，每组固定 13 或 14 例，原生与增强共用。
 默认执行 run。run 和 smoke 需要 --gpus。支持 Qwen3-14B、Qwen3.5-2B/4B/9B、Llama3.2-1B/3B。
 同一队列先完成 Qwen3.5，再执行 Qwen3，最后执行 Llama。单独提交的批次请遵守相同顺序。
 同一组合和标签可续跑。使用新标签开始独立实验，导出时也用相同标签。
@@ -44,6 +45,9 @@ while (( $# )); do
             [[ -z $gpus && ${2:-} =~ ^[0-9]+(,[0-9]+)*$ ]] || fail '请指定物理 GPU 编号，例如 --gpus 0,1'
             gpus=$2
             shift 2 ;;
+        --tasks|--groups)
+            [[ $action != export && ${2:-} =~ ^[a-zA-Z0-9_-]+(,[a-zA-Z0-9_-]+)*$ ]] || fail "无效范围 $1"
+            options+=("$1" "$2"); shift 2 ;;
         --tag)
             [[ -z $tag && ${2:-} =~ ^[a-zA-Z0-9_-]+$ ]] || fail '标签限英文字母、数字、下划线和连字符'
             tag="_$2"
@@ -59,7 +63,7 @@ while (( $# )); do
     esac
 done
 
-# All wrappers inherit the same frozen task list and group selection.
+# The command can select a subset of the frozen study.
 if [[ $action != export ]]; then
     options+=(--config "$PWD/configs/study.json")
 fi
