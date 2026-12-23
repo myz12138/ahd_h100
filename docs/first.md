@@ -4,7 +4,7 @@
 
 ## 一条命令执行完整第一批
 
-新服务器首次运行，自动安装环境、验证、下载两款模型和检索权重、预检并执行 01 至 12。
+新服务器首次运行，自动安装环境、验证、下载两款模型和检索权重、分别用 ReEvo 的 2 倍和 RefineEvo 的 4 倍做短生成预检，再执行 01 至 12。
 
 ```bash
 bash run_first.sh --prepare --gpus 0
@@ -16,7 +16,7 @@ bash run_first.sh --prepare --gpus 0
 bash run_first.sh --gpus 0
 ```
 
-命令清单在 [batches/first_commands.sh](../batches/first_commands.sh)。每次只运行一个编号，核对完成后继续下一个。各编号内两个模型可同卡运行，求解器按可用物理核分配。程序报错或缺失结果时退出，保留断点。选父提前停止或无有效解属于实验结果，照实打印并继续。不要同时启动多个总命令。单独看计划用 `bash run_first.sh plan`。
+命令清单在 [batches/first_commands.sh](../batches/first_commands.sh)。每次只运行一个编号，核对完成后继续下一个。两款模型在每个子批内部复用，子批结束释放，下一批重新加载。各编号内两个模型可同卡运行，求解器按可用物理核分配。程序报错或缺失结果时退出，保留断点。选父提前停止或无有效解属于实验结果，照实打印并继续。不要同时启动多个总命令。单独看计划用 `bash run_first.sh plan`。
 
 - 运行中的对照每 5 分钟打印一次当前调用次数和含初始化的最优 Gap。每完成一对，立即显示模型、任务、两侧 Gap、实际调用次数、最终差值和相同调用次数下的差值。差值为增强减原生，单位为百分点。
 - 完整日志从模型预检开始追加到 `../ahd_h100_output/first.log`。实时汇总表 `../ahd_h100_output/first_progress.csv` 只收录完成配对的结果，重启时从现存回执重建。最终核对各编号 results 下的 comparisons.csv。若使用 AHD_OUTPUT_DIR，上述路径以它为根目录。

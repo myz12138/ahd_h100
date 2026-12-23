@@ -65,7 +65,7 @@ def refresh(paths, rows, initial=False):
 
 def progress(paths, rows):
     for key, root in paths.items():
-        if key in rows or not (root / "job.json").exists():
+        if key in rows or not (root / "run.json").exists():
             continue
         scores = []
         for name in ("shared", "native/events", "enhanced/events"):
@@ -79,8 +79,14 @@ def progress(paths, rows):
             if name == "shared":
                 initial = valid
             else:
+                summary = root / name.split("/")[0] / "summary.json"
+                if summary.exists():
+                    result = json.loads(summary.read_text())
+                    gap = (result["best"] or {}).get("gap")
+                    scores.append(f"{result['calls']}次 Gap {fmt(gap)}% {result['status']}")
+                    continue
                 if not calls:
-                    scores.append("未开始")
+                    scores.append("尚无调用")
                     continue
                 best = min(initial + valid, key=lambda x: x[0], default=(None, None))
                 scores.append(f"{calls}次 Gap {fmt(best[1])}%")

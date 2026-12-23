@@ -29,25 +29,34 @@ while (( $# )); do
 done
 models=Qwen3.5-9B,Qwen3.5-4B
 selection=(--models "$models" --methods reevo,hercules,eoh,refineevo)
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1
+if (( prepare )); then
+    python=${PYTHON:-python3.12}
+else
+    python=.venv/bin/python
+    if [[ ! -x $python || ! -x .gpu-env/bin/python ]]; then
+        echo '环境未安装，请首次运行时增加 --prepare。' >&2
+        exit 2
+    fi
+fi
+# 先锁定输出目录，再安装依赖或下载权重，避免另一次启动干扰正在运行的批次。
+out=$(PYTHONPATH=src "$python" -B -c 'from ahd.contracts import OUTPUT; print(OUTPUT)')
+mkdir -p "$out"
+exec 9>"$out/first.lock"
+flock -n 9 || { echo '同一输出目录的第一批已在运行。' >&2; exit 1; }
 if (( prepare )); then
     bash setup.sh
     ./verify.sh quick
     ./run.sh fetch "${selection[@]}"
 fi
-if [[ ! -x .venv/bin/python || ! -x .gpu-env/bin/python ]]; then
-    echo '环境未安装，请首次运行时增加 --prepare。' >&2
-    exit 2
-fi
-export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1
-out=$(PYTHONPATH=src .venv/bin/python -B -c 'from ahd.contracts import OUTPUT; print(OUTPUT)')
-mkdir -p "$out"
-exec 9>"$out/first.lock"
-flock -n 9 || { echo '同一输出目录的第一批已在运行。' >&2; exit 1; }
 echo "运行日志 $out/first.log，实时对照 $out/first_progress.csv"
 {
     echo "开始第一批 $(date -Is)"
     ./run.sh check "${selection[@]}" || exit $?
-    ./batch.sh "$models" reevo,refineevo bpp_offline_aco smoke --groups 120 --gpus "$gpus" "${limits[@]}" || exit $?
+    # smoke 每个模型只读取首个任务的配置，两个不同增强幅度分开检查。
+    for method in reevo refineevo; do
+        ./batch.sh "$models" "$method" bpp_offline_aco smoke --groups 120 --gpus "$gpus" "${limits[@]}" || exit $?
+    done
     bash batches/first_commands.sh --gpus "$gpus" "${limits[@]}" || exit $?
-    echo "第一批 12 个子批全部完成 $(date -Is)"
-} 2>&1 | .venv/bin/python -uB batches/first_stream.py | tee -a "$out/first.log"
+} 2>&1 | .venv/bin/python -uB batches/first_stream.py 2>&1 | tee -a "$out/first.log"
+echo "第一批 12 个子批全部完成 $(date -Is)" | tee -a "$out/first.log"
