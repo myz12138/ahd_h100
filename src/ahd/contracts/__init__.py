@@ -67,7 +67,7 @@ def check(ok, message):
 @dataclass(frozen=True)
 class Policy:
     branches: int = 3
-    strength: float = 4.0
+    strength: float = 2.0
     scope: str = "visible"
     groups: int = 2
 

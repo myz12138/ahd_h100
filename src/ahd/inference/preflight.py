@@ -50,7 +50,7 @@ def verify(size):
     for i, field in enumerate(fields):
         _, _, target = prepare(tok, dict(
             messages=[dict(role="system", content="Test"), dict(role="user", content=text)],
-            spans=spans, branch=i, policy=dict(branches=5, strength=4.0), focus_seed=0,
+            spans=spans, branch=i, policy=dict(branches=5, strength=2.0), focus_seed=0,
         ))
         check(target == field, f"分词未命中 {field}")
 

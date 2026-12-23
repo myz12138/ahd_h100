@@ -14,7 +14,7 @@ from ahd.reporting.audit import events, verify_arm
 from ahd.reporting.lineage import Archive
 
 cases = [dict(id=str(i), reference=10) for i in range(3)]
-spec = RunSpec("mkp_aco", "refineevo", "Qwen3.5-4B", 2024, 20, Policy(5, groups=1), digest(cases), "test")
+spec = RunSpec("mkp_aco", "refineevo", "Qwen3.5-4B", 2024, 20, Policy(5, strength=2.0, groups=1), digest(cases), "test")
 cfg = dict(vars(spec), group="20-30")
 code = "def heuristics(): return 1"
 valid = [dict(**x, status="ok", value=9, gap=10, solution=[1]) for x in cases]
@@ -56,7 +56,7 @@ with TemporaryDirectory() as folder:
         assert a != b and data[a]["code_sha"] == data[b]["code_sha"] == data[child]["code_sha"]
         assert data[child]["parents"] == [b] and data[child]["generation_call"] == 2
         assert data[child]["avg_objective"] == 9 and data[child]["avg_gap_pct"] == 10
-        assert data[child]["factor"] == (4 if arm == "enhanced" else 1)
+        assert data[child]["factor"] == (2 if arm == "enhanced" else 1)
         assert data[timeout]["parents"] == [child, a] and data[timeout]["avg_gap_pct"] is None
         assert [r["status"] for r in archive.instances[timeout]] == ["ok", "timeout", "not_scored"]
         assert data[empty]["parents"] == [child] and data[empty]["status"] == "parse_failure"

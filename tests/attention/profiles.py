@@ -24,7 +24,7 @@ text = " ".join(fields)
 req = dict(
     messages=[dict(role="user", content=text)], branch=None,
     spans=[dict(message=0, start=text.index(n), end=text.index(n)+len(n), region=n) for n in fields],
-    policy=dict(branches=5, strength=4.0), max_tokens=3, temperature=1.0, seed=78, focus_seed=0,
+    policy=dict(branches=5, strength=2.0), max_tokens=3, temperature=1.0, seed=78, focus_seed=0,
 )
 vocab = ["[UNK]", "[EOS]", *fields, "start", "finish"]
 tok = Tokenizer(models.WordLevel({w: i for i, w in enumerate(vocab)}, unk_token="[UNK]"))

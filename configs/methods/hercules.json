@@ -14,7 +14,7 @@
     "branches": 5,
     "groups": 2,
     "scope": "visible",
-    "strength": 4.0
+    "strength": 2.0
   },
   "settings": {
     "generations": 16,

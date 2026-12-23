@@ -53,10 +53,8 @@ echo "运行日志 $out/first.log，实时对照 $out/first_progress.csv"
 {
     echo "开始第一批 $(date -Is)"
     ./run.sh check "${selection[@]}" || exit $?
-    # smoke 每个模型只读取首个任务的配置，两个不同增强幅度分开检查。
-    for method in reevo refineevo; do
-        ./batch.sh "$models" "$method" bpp_offline_aco smoke --groups 120 --gpus "$gpus" "${limits[@]}" || exit $?
-    done
+    # 四个基线共用两倍增强，一次预检同时核对两款生成模型与检索模型。
+    ./batch.sh "$models" reevo,refineevo bpp_offline_aco smoke --groups 120 --gpus "$gpus" "${limits[@]}" || exit $?
     bash batches/first_commands.sh --gpus "$gpus" "${limits[@]}" || exit $?
 } 2>&1 | .venv/bin/python -uB batches/first_stream.py 2>&1 | tee -a "$out/first.log"
 echo "第一批 12 个子批全部完成 $(date -Is)" | tee -a "$out/first.log"
