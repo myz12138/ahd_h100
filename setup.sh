@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 unset PYTHONPATH
 case ${1:-all} in all|cpu) ;; *) echo '使用 bash setup.sh 或 bash setup.sh cpu' >&2; exit 2 ;; esac
-chmod +x setup.sh run.sh verify.sh batches/sequence.sh batches/*/*.sh
+chmod +x setup.sh run.sh verify.sh batch.sh first.sh batches/sequence.sh batches/*/*.sh
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 python=${PYTHON:-python3.12}
 "$python" -c 'import sys; assert sys.version_info[:2]==(3,12), "Use Python 3.12"'
