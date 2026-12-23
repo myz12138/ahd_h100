@@ -15,7 +15,10 @@ from ahd.enhancement import SelectionStop
 
 
 def run(session, settings):
+    from ahd.methods.initial import load_initial
+
     spec = session.spec
+    session.initial_bank = load_initial(spec.task, settings["initial"])
     method = spec.method
     session.folder.mkdir(parents=True, exist_ok=True)
     random.seed(spec.seed)
@@ -31,6 +34,7 @@ def run(session, settings):
         save(
             session.folder / "binding.json",
             dict(
+                initial_sources=[r["source"] for r in session.initial_bank],
                 problem=problem,
                 fields=fields,
                 templates={

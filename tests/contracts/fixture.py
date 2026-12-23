@@ -260,12 +260,20 @@ def get_matrix_and_operations(machine_sequences, time_matrix, machine_matrix):
         settings_for(config, arm)
         if config
         else dict(
-            initial=10 if fixed_five else 8,
+            initial=8,
             population=5 if fixed_five else 4,
             generations=2,
             max_fe=80,
         ),
     )
+    from ahd.reporting.audit import events
+
+    shared = list(events(session.folder.parent / "shared"))
+    check(all(e["phase"] == "evaluation" for e in shared), "unexpected initialization call")
+    seeded = int(method in ("reevo", "hercules"))
+    check(len(shared) == 8 + seeded, "wrong initial population size")
+    check([e["request"]["code"] for e in shared[seeded:]] ==
+          [r["code"] for r in session.initial_bank], "initial code or order changed")
     print(task, method, arm, result["calls"], result["status"], result["evaluations"])
     check(result["calls"] > 0 and result["failures"] == 0, "bad fixture")
     check_lineage(session, config["group"] if config else "test")

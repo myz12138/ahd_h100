@@ -100,6 +100,13 @@ def run(s, problem, settings, work, fields):
         ec_module.Evolution = Pair
 
     class Observed(InterfaceEC):
+        def _get_alg(self, pop, operator):
+            if operator == "i1":
+                row = s.initial_bank[(s.cycle - 1) * self.pop_size + self.slot]
+                return None, dict(code=row["code"], algorithm=row["algorithm"],
+                                  objective=None, other_inf=None)
+            return super()._get_alg(pop, operator)
+
         def get_algorithm(self, pop, op):
             if op != "i1" and not pop:
                 from ahd.enhancement import SelectionStop

@@ -1,0 +1,46 @@
+{
+  "task": "mkp_aco",
+  "model": "Qwen3-4B",
+  "candidates": [
+    {
+      "code": "import numpy as np\ndef heuristics_v2(prize: np.ndarray, weight: np.ndarray) -> np.ndarray:\n    return prize / (np.sum(weight, axis=1) + 1e-8)",
+      "source": "mkp_aco-0-0",
+      "algorithm": "Divide prize by total normalized resource consumption."
+    },
+    {
+      "code": "import numpy as np\n\ndef heuristics_v2(prize, weight):\n    return prize / (1e-8 + np.max(weight, axis=1))",
+      "source": "mkp_aco-7-0",
+      "algorithm": "Divide prize by the largest normalized resource requirement."
+    },
+    {
+      "code": "import numpy as np\n\ndef heuristics_v2(prize, weight):\n    return prize / (1e-8 + np.mean(weight, axis=1)**2)",
+      "source": "mkp_aco-7-2",
+      "algorithm": "Divide prize by the square of mean normalized consumption."
+    },
+    {
+      "code": "import numpy as np\n\ndef heuristics_v2(prize, weight):\n    return prize / (1e-8 + np.linalg.norm(weight, axis=1))",
+      "source": "mkp_aco-7-3",
+      "algorithm": "Divide prize by the Euclidean norm of the weight vector."
+    },
+    {
+      "code": "import numpy as np\n\ndef heuristics_v2(prize, weight):\n    mean_weight = np.mean(weight, axis=1)\n    std_weight = np.std(weight, axis=1)\n    return prize / (1e-8 + std_weight) + mean_weight",
+      "source": "mkp_aco-7-4",
+      "algorithm": "Add mean weight to prize divided by weight standard deviation."
+    },
+    {
+      "code": "import numpy as np\n\ndef heuristics_v2(prize, weight):\n    return prize / (1e-8 + np.sum(np.sqrt(weight), axis=1))",
+      "source": "mkp_aco-7-5",
+      "algorithm": "Divide prize by the sum of square roots of normalized weights."
+    },
+    {
+      "code": "import numpy as np\n\ndef heuristics_v2(prize, weight):\n    return prize / (1e-8 + np.median(weight, axis=1))",
+      "source": "mkp_aco-7-7",
+      "algorithm": "Divide prize by median resource consumption."
+    },
+    {
+      "code": "import numpy as np\n\ndef heuristics_v2(prize, weight):\n    return prize / (1e-8 + np.sum(weight, axis=1) + np.median(weight, axis=1))",
+      "source": "mkp_aco-7-12",
+      "algorithm": "Divide prize by the sum of total and median consumption."
+    }
+  ]
+}

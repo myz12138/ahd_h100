@@ -1,0 +1,46 @@
+{
+  "task": "bpp_offline_aco",
+  "model": "Qwen3-4B",
+  "candidates": [
+    {
+      "code": "import numpy as np\nimport numpy as np\n\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    n = demand.shape[0]\n    heuristic = np.zeros((n, n))\n    \n    # 1. Size ratio: smaller items are more flexible\n    size_ratio = 1 / (demand[:, np.newaxis] + demand[np.newaxis, :])\n    \n    # 2. Compatibility: items that can fit together are more promising\n    compatibility = (demand[:, np.newaxis] + demand[np.newaxis, :] <= capacity).astype(np.float32)\n    \n    # 3. Item frequency: more common items are more valuable to pack\n    freq = np.bincount(demand.astype(int))\n    freq = freq[demand] / np.sum(freq)\n    \n    # 4. Combine all factors\n    heuristic = size_ratio * compatibility * freq\n    \n    return heuristic",
+      "source": "archive-att23-1",
+      "algorithm": "Weight feasible pairs by inverse combined size and the frequency of the second item."
+    },
+    {
+      "code": "import numpy as np\nimport numpy as np\n\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    n = demand.shape[0]\n    heuristics = np.zeros((n, n))\n    \n    # 1. Item size ratio: smaller items are more flexible\n    heuristics += np.outer(demand, 1 / (demand + 1e-6))\n    \n    # 2. Compatibility: items that fit together are more promising\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                if demand[i] + demand[j] <= capacity:\n                    heuristics[i][j] += 10  # High compatibility weight\n    \n    # 3. Avoid placing large items with other large items\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                if demand[i] > 0.7 * capacity and demand[j] > 0.7 * capacity:\n                    heuristics[i][j] -= 5  # Penalize large with large\n    \n    # 4. Normalize the heuristic matrix\n    heuristics /= heuristics.max()\n    \n    return heuristics",
+      "source": "archive-att23-2",
+      "algorithm": "Combine an ordered size ratio with a fit bonus and a penalty for two large items."
+    },
+    {
+      "code": "import numpy as np\nimport numpy as np\n\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    n = demand.shape[0]\n    heuristics = np.zeros((n, n))\n    \n    # 1. Size-based heuristic: items that are similar in size are more promising\n    size_ratio = np.abs(demand.reshape(-1, 1) - demand.reshape(1, -1)) / capacity\n    heuristics += 1 - size_ratio  # Higher similarity means higher heuristic value\n    \n    # 2. Compatibility heuristic: items that can fit together are more promising\n    compatibility = np.zeros((n, n))\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                if demand[i] + demand[j] <= capacity:\n                    compatibility[i, j] = 1\n    heuristics += compatibility\n    \n    # 3. Sparsification: set unpromising edges to zero\n    heuristics[heuristics < 0.5] = 0\n    \n    return heuristics",
+      "source": "archive-att23-3",
+      "algorithm": "Combine size similarity and capacity compatibility and threshold low scores."
+    },
+    {
+      "code": "import numpy as np\nimport numpy as np\n\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    n = demand.shape[0]\n    heur = np.zeros((n, n))\n    \n    # 1. Item size relative to bin capacity\n    size_relative = demand / capacity\n    \n    # 2. Item size similarity (closer sizes are more compatible)\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                heur[i][j] += np.abs(demand[i] - demand[j])\n    \n    # 3. Item pair fit (sum of sizes <= capacity)\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                heur[i][j] += np.ones_like(demand[i]) * (demand[i] + demand[j] <= capacity)\n    \n    # 4. Normalize the heuristic to [0, 1]\n    heur = heur / np.max(heur)\n    \n    return heur",
+      "source": "archive-att23-4",
+      "algorithm": "Normalize absolute size difference plus a bonus for pairs that fit."
+    },
+    {
+      "code": "import numpy as np\nimport numpy as np\n\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    n = demand.shape[0]\n    heuristics = np.zeros((n, n))\n    \n    # 1. Item size ratio (larger items are more valuable to pair)\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                heuristics[i][j] += (demand[i] + demand[j]) / capacity\n    \n    # 2. Frequency of item sizes (more common sizes are more valuable to pair)\n    freq = np.bincount(np.round(demand / np.ptp(demand) * (n - 1)).astype(int))\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                heuristics[i][j] += freq[np.round(demand[i] / np.ptp(demand) * (n - 1)).astype(int)]\n    \n    # 3. Sparsify by setting unpromising edges to zero\n    for i in range(n):\n        for j in range(n):\n            if i != j and (demand[i] + demand[j]) > capacity:\n                heuristics[i][j] = 0\n    \n    return heuristics",
+      "source": "archive-att23-5",
+      "algorithm": "Combine relative pair size with the frequency of the first item's size and a capacity test."
+    },
+    {
+      "code": "import numpy as np\nimport numpy as np\n\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    n = demand.shape[0]\n    heuristic = np.zeros((n, n))\n    \n    # Item size relative to bin capacity\n    size_factor = demand / capacity\n    \n    # Item size ratio (smaller items fit better with larger items)\n    ratio_factor = 1 - (demand / demand.max())\n    \n    # Combine factors: size and ratio\n    combined_factor = size_factor * ratio_factor\n    \n    # Add a factor for item compatibility (avoiding placing too many large items together)\n    compatibility_factor = 1 - np.abs(demand[:, np.newaxis] - demand[np.newaxis, :])\n    compatibility_factor = np.clip(compatibility_factor, 0, 1)\n    \n    # Combine all factors and normalize\n    heuristic = combined_factor * compatibility_factor\n    heuristic = (heuristic - heuristic.min()) / (heuristic.max() - heuristic.min())\n    \n    return heuristic",
+      "source": "archive-att23-6",
+      "algorithm": "Normalize a size factor multiplied by clipped similarity of the two item sizes."
+    },
+    {
+      "code": "import numpy as np\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    return np.where(demand[:, np.newaxis] + demand[np.newaxis, :] <= capacity, 1, 0)",
+      "source": "bpp_offline_aco-2-0",
+      "algorithm": "Assign a binary score according to whether the two items fit together."
+    },
+    {
+      "code": "import numpy as np\ndef heuristics_v2(demand: np.ndarray, capacity: int) -> np.ndarray:\n    return np.tile(demand / demand.max(), (demand.shape[0], 1)) * (capacity / demand.max())",
+      "source": "bpp_offline_aco-2-4",
+      "algorithm": "Scale the second item's normalized size by the capacity to maximum size ratio."
+    }
+  ]
+}

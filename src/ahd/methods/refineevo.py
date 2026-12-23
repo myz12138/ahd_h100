@@ -80,7 +80,7 @@ def run(s, problem, settings, work):
     )
     if s.policy.groups == 1:
         check(cfg.pop_size == s.policy.branches == 5, "RefineEvo requires five slots in both arms")
-    check(cfg.init_pop_size % cfg.pop_size == 0, "RefineEvo requires complete initial batches")
+
 
     class Planner(PlannerInterface):
         def _query_llm_for_strategy(self, stats, generation):
@@ -156,7 +156,12 @@ def run(s, problem, settings, work):
     operate = evo.operators.operate
     native_select = evo.select
     retrieve = pool.retrieve_memories
-    init = evo.population_init
+
+    def frozen_init():
+        row = s.initial_bank[s.slot]
+        return row["code"], row["algorithm"]
+
+    evo.operators.init = frozen_init
     make_id = evo._make_individual_id
 
     def identify(operator, parents=None):
@@ -169,7 +174,10 @@ def run(s, problem, settings, work):
     evo._make_individual_id = identify
 
     def initialization():
-        result = init()
+        # The bank has eight entries, independent of the five evolution slots.
+        s.cycle += 1
+        s.slot = 0
+        result = [child([], "init")[1] for _ in s.initial_bank]
         if not any(row["status"] == "ok" for row in s.candidates):
             from ahd.enhancement import SelectionStop
 

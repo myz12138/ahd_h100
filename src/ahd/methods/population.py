@@ -17,6 +17,24 @@ def population_class(method, session, generation_limit):
         from hercules import Hercules as Native
 
     class Paired(Native):
+        def init_population(self):
+            # Keep both upstream updates and the separate official elite.
+            extract = sys.modules[method].extract_code_from_generator
+
+            def individual(code, i):
+                return dict(code=code, response_id=i,
+                            code_path=f"problem_iter{self.iteration}_code{i}.py",
+                            stdout_filepath=f"problem_iter{self.iteration}_stdout{i}.txt")
+
+            self.seed_ind = individual(extract(self.seed_func).replace("v1", "v2"), 0)
+            self.population = self.evaluate_population([self.seed_ind])
+            check(self.seed_ind["exec_success"], "invalid official seed")
+            self.update_iter()
+            self.population = self.evaluate_population(
+                [individual(row["code"], i) for i, row in enumerate(session.initial_bank)]
+            )
+            self.update_iter()
+
         def evaluate_population(self, population):
             for individual in population:
                 uid = f"eval_{self.function_evals:03d}"

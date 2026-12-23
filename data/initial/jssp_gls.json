@@ -1,0 +1,46 @@
+{
+  "task": "jssp_gls",
+  "model": "Qwen3-4B",
+  "candidates": [
+    {
+      "code": "import numpy as np\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    n,m = time_matrix.shape\n    score = time_matrix.astype(float)\n    guide = time_matrix.astype(float) + 0.1 * np.abs(score)\n    ids = np.argsort(score.ravel())[-4:]\n    return guide, [(int(i//m), int(i%m)) for i in ids]",
+      "source": "jssp_gls-5-0",
+      "algorithm": "Scale processing times by 1.1 and prioritize the four longest operations."
+    },
+    {
+      "code": "import numpy as np\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    n,m = time_matrix.shape\n    score = time_matrix.astype(float)\n    guide = time_matrix.astype(float) + 0.1 * np.abs(score - np.mean(score))\n    ids = np.argsort(score.ravel())[-4:]\n    return guide, [(int(i//m), int(i%m)) for i in ids]",
+      "source": "jssp_gls-5-4",
+      "algorithm": "Add a penalty for deviation from the global mean and prioritize the four longest operations."
+    },
+    {
+      "code": "import numpy as np\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    n,m = time_matrix.shape\n    score = time_matrix.astype(float)\n    guide = time_matrix.astype(float) + 0.1 * (score ** 2)\n    ids = np.argsort(score.ravel())[-4:]\n    return guide, [(int(i//m), int(i%m)) for i in ids]",
+      "source": "jssp_gls-5-13",
+      "algorithm": "Add a quadratic duration penalty and prioritize the four longest operations."
+    },
+    {
+      "code": "import numpy as np\n\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    # Ensure time_matrix is a numpy array\n    time_matrix = np.array(time_matrix)\n    m = time_matrix.shape[1]  # number of operations per job\n\n    # Compute row sums\n    row_sums = np.sum(time_matrix, axis=1, keepdims=True)\n    # Compute score: time_matrix divided by row sum (add 1 to avoid division by zero)\n    score = time_matrix / (row_sums + 1e-8)\n    # Compute guide: time_matrix + 0.2 * score\n    guide = time_matrix + 0.2 * score\n\n    # Get the indices of the top 4 cells in score\n    ids = np.argsort(score.ravel())[-4:]\n\n    # Convert indices to (job, operation) pairs\n    operations = [(int(i // m), int(i % m)) for i in ids]\n\n    return guide, operations",
+      "source": "jssp_gls-9-0",
+      "algorithm": "Rank operations by duration relative to total job time and add a fraction of the score to the guide."
+    },
+    {
+      "code": "import numpy as np\n\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    # Calculate column sums\n    col_sums = np.sum(time_matrix, axis=0, keepdims=True)\n    # Avoid division by zero by adding 1\n    score = time_matrix / (col_sums + 1)\n    # Guide is time_matrix plus 0.2 * score\n    guide = time_matrix + 0.2 * score\n    # Get the indices of the top 4 cells\n    m = time_matrix.shape[1]\n    ids = np.argsort(score.ravel())[-4:]\n    # Convert indices to (job, operation) pairs\n    operation_ids = [(int(i // m), int(i % m)) for i in ids]\n    return guide, operation_ids",
+      "source": "jssp_gls-9-1",
+      "algorithm": "Rank operations by duration relative to the column sum plus one and adjust the guide using these scores."
+    },
+    {
+      "code": "import numpy as np\n\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    # Calculate row means\n    row_means = np.mean(time_matrix, axis=1, keepdims=True)\n    \n    # Compute score: time_matrix divided by row mean (add 1 to avoid division by zero)\n    score = time_matrix / (row_means + 1e-8)\n    \n    # Compute guide: time_matrix + 0.2 * score\n    guide = time_matrix + 0.2 * score\n    \n    # Get the indices of the top 4 cells based on score\n    m = time_matrix.shape[1]\n    ids = np.argsort(score.ravel())[-4:]\n    \n    # Convert indices to (job, operation) pairs\n    operations = [(int(i // m), int(i % m)) for i in ids]\n    \n    return guide, operations",
+      "source": "jssp_gls-9-2",
+      "algorithm": "Rank operations by duration relative to the job mean and augment the guide proportionally."
+    },
+    {
+      "code": "import numpy as np\n\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    # Ensure time_matrix is a numpy array\n    time_matrix = np.array(time_matrix)\n    m = time_matrix.shape[1]  # number of operations per job\n    \n    # Compute row maximum of time_matrix\n    row_max = np.max(time_matrix, axis=1, keepdims=True)\n    \n    # Compute score: time_matrix divided by row maximum + 1\n    score = time_matrix / row_max + 1\n    \n    # Compute guide: time_matrix + 0.2 * score\n    guide = time_matrix + 0.2 * score\n    \n    # Get the indices of the top 4 cells in score\n    ids = np.argsort(score.ravel())[-4:]\n    \n    # Convert indices to (job, operation) pairs\n    operation_ids = [(int(i // m), int(i % m)) for i in ids]\n    \n    return guide, operation_ids",
+      "source": "jssp_gls-9-3",
+      "algorithm": "Use the duration divided by the job maximum plus a unit offset to select operations and adjust durations."
+    },
+    {
+      "code": "import numpy as np\n\ndef get_matrix_and_operations_v2(machine_sequences, time_matrix, machine_matrix):\n    # Ensure time_matrix is a numpy array\n    time_matrix = np.array(time_matrix)\n    \n    # Calculate row variance\n    row_var = np.var(time_matrix, axis=1, keepdims=True)\n    # Add 1 to avoid division by zero\n    row_var = row_var + 1e-8\n    \n    # Compute score: time_matrix divided by row variance\n    score = time_matrix / row_var\n    \n    # Guide is time_matrix + 0.2 * score\n    guide = time_matrix + 0.2 * score\n    \n    # Get the indices of the top 4 cells\n    m = time_matrix.shape[1]\n    ids = np.argsort(score.ravel())[-4:]\n    operations = [(int(i // m), int(i % m)) for i in ids]\n    \n    return guide, operations",
+      "source": "jssp_gls-9-4",
+      "algorithm": "Divide each duration by within-job variance with an epsilon and boost the guide by a fraction of this ratio."
+    }
+  ]
+}

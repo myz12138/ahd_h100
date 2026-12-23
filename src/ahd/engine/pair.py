@@ -79,6 +79,7 @@ def source_lock(task, method, model):
             *(JSSP / "prompts/jssp_gls").glob("*.txt"),
         ],
     }
+    files.add(ROOT / "data/initial" / (task + ".json"))
     files.update(more.get(task, []))
     default_cfg = UP / "reevo/cfg/problem" / (task + ".yaml")
     if default_cfg.exists():

@@ -8,7 +8,7 @@
   },
   "settings": {
     "generations": 30,
-    "initial": 10,
+    "initial": 8,
     "max_fe": 60,
     "population": 5
   }

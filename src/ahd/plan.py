@@ -106,6 +106,10 @@ def build(args):
 
 
 def preflight(jobs):
+    from ahd.methods.initial import load_initial
+
+    for task, count in sorted({(j["task"], j["settings"]["initial"]) for j in jobs}):
+        load_initial(task, count)
     total = 0
     ids = set()
     for task, group in sorted({(j["task"], j["group"]) for j in jobs}):
