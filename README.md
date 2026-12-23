@@ -6,7 +6,7 @@
 
 本轮运行离线 BPP、CVRP、MKP、FSSP、JSSP 和 VRPTW。共 241 个实例，6 个模型和 4 个基线合计 432 对实验。各批次共用 [冻结实例清单](data/plan.csv)，[选样规则](docs/protocol.md#实例筛选) 对所有模型和方法一致。训练期间不重新抽样。
 
-**第一批代跑请直接看[9B 和 4B 分批指令](docs/first.md)。** 先执行一个正式数据组，再按编号分批运行。
+**第一批代跑请直接看[9B 和 4B 分批指令](docs/first.md)。** 新服务器用 `bash run_first.sh --prepare --gpus 0`，已安装并备好权重或续跑用 `bash run_first.sh --gpus 0`。按 01 至 12 顺序运行并实时输出结果。
 
 ## 96 GB 单卡分批运行
 

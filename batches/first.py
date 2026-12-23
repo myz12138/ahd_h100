@@ -44,7 +44,7 @@ def verify(number, method, tasks, groups):
             errors.append(f"缺少 {sorted(want-seen)}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print("首组检查完成，下一步执行 01。" if groups else f"子批 {number} 已核对，未自动启动下一批。")
+    print("首组检查完成，下一步执行 01。" if groups else f"子批 {number} 已核对。")
 
 
 def main():
