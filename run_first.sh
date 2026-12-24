@@ -4,10 +4,15 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 prepare=0
 if [[ ${1:-} == --prepare ]]; then prepare=1; shift; fi
 if [[ ${1:-} == --help ]]; then
-    echo '首次安装并执行  bash run_first.sh --prepare --gpus 0'
-    echo '已有环境或续跑  bash run_first.sh --gpus 0'
-    echo '只查看计划      bash run_first.sh plan'
-    echo '可选参数        --pairs-per-replica 1 或 --max-models-per-gpu 1'
+    echo '首次运行第一批，只执行这一条命令（将 0 换成分配的物理卡号）'
+    echo '  bash run_first.sh --prepare --gpus 0'
+    echo '自动安装、下载、预检并依次运行 01 至 12。请勿重复启动。'
+    echo
+    echo '其他命令仅按需使用，无需依次执行'
+    echo '  环境与权重齐全，旧进程已退出后续跑    bash run_first.sh --gpus 0'
+    echo '  环境已安装，只查看计划              bash run_first.sh plan'
+    echo '  默认目录下，在另一终端查看日志       tail -f ../ahd_h100_output/first.log'
+    echo '  遇到资源争用时可选参数              --pairs-per-replica 1 或 --max-models-per-gpu 1'
     exit 0
 fi
 if [[ ${1:-} == plan || ${1:-} == report ]]; then
